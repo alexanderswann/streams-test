@@ -1,0 +1,31 @@
+{
+ "id": "1796317453",
+ "deployed": "2026-12-03 09:04 PT",
+ "main": "a2dbea8",
+ "baseline": "pub_b982c10",
+ "built_on": "Mac.lan",
+ "maps": [
+  "central_vt"
+ ],
+ "patches": [
+  {
+   "name": "wheel-direction.patch",
+   "md5": "71e8385075c458531ee3bb44b5b66d2f"
+  },
+  {
+   "name": "profile-button-data-fd43cb8.patch",
+   "md5": "8e31b584d5a149dd4a3e5a3bc2e5348e"
+  },
+  {
+   "name": "drops-ui.patch",
+   "md5": "a8daf213175c3551336333959720c60c"
+  },
+  {
+   "name": "icon-float-page-only.patch",
+   "md5": "51d3ebc45da056f14a6d876b88fdb616"
+  }
+ ],
+ "rebuilt": {
+  "central_vt": "pages written by 06p_pages (pages written in 0.0 s)"
+ }
+}
