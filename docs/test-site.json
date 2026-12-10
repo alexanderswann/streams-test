@@ -1,0 +1,19 @@
+{
+ "id": "1796935619",
+ "deployed": "2026-12-10 12:46 PT",
+ "main": "0e57710",
+ "baseline": "pub_8c0ff01",
+ "built_on": "Mac-943.lan",
+ "maps": [
+  "central_vt"
+ ],
+ "patches": [
+  {
+   "name": "draw-joins.patch",
+   "md5": "a69a7d2fd3ce0695fd305a30db519eef"
+  }
+ ],
+ "rebuilt": {
+  "central_vt": "06_map + 06p_pages rebuilt in 8 min"
+ }
+}
