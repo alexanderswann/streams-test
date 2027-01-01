@@ -1,0 +1,48 @@
+{
+ "id": "1798775283",
+ "deployed": "2026-12-31 19:48 PT",
+ "main": "91f5aa8",
+ "baseline": "pub_3066beb",
+ "built_on": "macs-MacBook-Pro-2.local",
+ "settings": {
+  "central_vt": {
+   "WATER_SUMMERS": "off"
+  },
+  "lexington_va": {
+   "WATER_SUMMERS": "off"
+  },
+  "jackson": {
+   "WATER_SUMMERS": "off"
+  },
+  "smokies": {
+   "WATER_SUMMERS": "off"
+  },
+  "w_nc": {
+   "WATER_SUMMERS": "off"
+  }
+ },
+ "maps": [
+  "central_vt",
+  "lexington_va",
+  "jackson",
+  "smokies",
+  "w_nc"
+ ],
+ "extra": [
+  "lexington_va__trial"
+ ],
+ "patches": [
+  {
+   "name": "6-test-round-6.patch",
+   "md5": "f2ac513a94bd7d2a6622599336a4bfc5"
+  }
+ ],
+ "rebuilt": {
+  "central_vt": "pages written by 06p_pages (pages written in 5.9 s); profiles.html copied in",
+  "lexington_va": "pages written by 06p_pages (pages written in 27.8 s); profiles.html copied in",
+  "jackson": "pages written by 06p_pages (pages written in 3.8 s); profiles.html copied in",
+  "smokies": "pages written by 06p_pages (pages written in 0.3 s); profiles.html copied in",
+  "w_nc": "pages written by 06p_pages (pages written in 0.3 s); profiles.html copied in",
+  "lexington_va__trial": "TRIAL: Lexington with the 2024 brook trout map and all fixes since Dec 28"
+ }
+}

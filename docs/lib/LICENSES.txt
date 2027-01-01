@@ -1,0 +1,18 @@
+Libraries the stream maps load from this folder (copied 2026-11-24 from the CDNs the pages used before, same versions).
+Each folder holds the library's own licence as LICENSE.txt (OFL.txt for the label fonts), taken from the package at that
+version; the minified files keep their copyright headers. All of them allow redistribution with their notices, which
+these files carry.
+
+maplibre-gl-5.24.1/            MapLibre GL JS: BSD 3-Clause, (c) 2023 MapLibre contributors; its LICENSE.txt also carries
+                                Mapbox's BSD 3-Clause notice (mapbox-gl-js 1.13 and earlier) and the bundled libraries'
+pmtiles-4.3.0/                 PMTiles (the reader the maps read their vector tiles with, pmtiles.js from the npm
+                                package's dist/): BSD 3-Clause, (c) 2021 Protomaps LLC: LICENSE.txt (the PMTiles
+                                repository's)
+plotly-2.35.2/                 plotly.js: MIT, (c) 2021 Plotly, Inc. (the file's header names a plotly.min.js.LICENSE.txt
+                                that the npm package does not ship)
+glyphs/                        Noto Sans Medium and Italic as MapLibre glyph ranges (protomaps.github.io/basemaps-assets,
+                                fonts/), SIL Open Font License 1.1, (c) 2022 The Noto Project Authors: OFL.txt
+streams/                       our own: load.js (the pages' data files, unpacked from <name>.gz), inflate.js (gunzip
+                                for browsers without DecompressionStream), map_tiles.js (the maps' vector tiles) and
+                                onemap.js (the one map the regions open in), written for these maps; no third-party
+                                code

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--site-mark-head--><meta name="robots" content="noindex, nofollow">
+<script>(function () {   // the test site's storage, apart from the live site's on the same origin (tools/test_site)
+  var P = "streams-test/";
+  try {
+    var S = Storage.prototype, g = S.getItem, s = S.setItem, r = S.removeItem, k = S.key;
+    S.getItem = function (x) { return g.call(this, P + x); };
+    S.setItem = function (x, v) { return s.call(this, P + x, v); };
+    S.removeItem = function (x) { return r.call(this, P + x); };
+    S.clear = function () { for (var i = this.length - 1; i >= 0; i--) { var n = k.call(this, i); if (n && n.indexOf(P) === 0) r.call(this, n); } };
+  } catch (e) {}
+  try {
+    if (self.caches) {
+      var C = CacheStorage.prototype, o = C.open, d = C["delete"], h = C.has, ks = C.keys;
+      C.open = function (n) { return o.call(this, P + n); };
+      C["delete"] = function (n) { return d.call(this, P + n); };
+      C.has = function (n) { return h.call(this, P + n); };
+      C.keys = function () { return ks.call(this).then(function (a) { return a.filter(function (n) { return n.indexOf(P) === 0; }).map(function (n) { return n.slice(P.length); }); }); };
+      C.match = function (q, opt) {
+        var me = this;
+        if (opt && opt.cacheName) return o.call(me, P + opt.cacheName).then(function (c) { return c.match(q, opt); });
+        return me.keys().then(function (ns) { return ns.reduce(function (p, n) { return p.then(function (got) { return got || o.call(me, P + n).then(function (c) { return c.match(q, opt); }); }); }, Promise.resolve(undefined)); });
+      };
+    }
+  } catch (e) {}
+  try {
+    if (self.BroadcastChannel) { var B = self.BroadcastChannel; self.BroadcastChannel = function (n) { return new B(P + n); }; self.BroadcastChannel.prototype = B.prototype; }
+  } catch (e) {}
+})();
+</script><!--/site-mark-head-->
+
+<!-- The page Google sends a visitor back to after "Sign in with Google" (scripts/map_signin.js, which started it and
+     finishes it). It hands what Google sent to the map the visitor came from, on this browser, and goes back there. It
+     sits in lib/streams/ so that it is published with the libraries (weblib.py install). Its address must stand, letter
+     for letter, among the "Authorized redirect URIs" of the Google client (docs/visits-and-sign-in.md). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TEST · Signing in · Stream maps</title>
+<style>body{font:16px/1.5 system-ui,-apple-system,sans-serif;color:#1d2329;margin:0;padding:80px 24px;text-align:center}a{color:#1864ab;font-weight:600}</style>
+</head>
+<body>
+<p id="say">Taking you back to the map…</p>
+<script>
+(function () {
+  "use strict";
+  const root = new URL("../../", location.href).href, q = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname);          // (the answer doesn't stay in the address)
+  let w = null, kept = false;
+  try { w = JSON.parse(localStorage.getItem("streams.signin.wait.v1") || "null"); } catch (e) { /* storage blocked */ }
+  // only an answer to a sign-in this browser asked for, in the last 15 minutes, and back only to a page of this site
+  if (w && w.state && q.get("state") === w.state && Date.now() - w.t < 15 * 60e3 && String(w.back).startsWith(root)) {
+    try { localStorage.setItem("streams.signin.got.v1", JSON.stringify({token: q.get("id_token") || "", error: q.get("error") || "", t: Date.now()})); kept = true; } catch (e) { /* full */ }
+  }
+  if (kept) { location.replace(w.back); return; }
+  const p = document.getElementById("say"), a = document.createElement("a");
+  p.textContent = "This sign-in didn't start on this browser, or it took too long. ";
+  a.href = root; a.textContent = "Go to the maps and try again";
+  p.appendChild(a);
+})();
+</script>
+<!--site-mark-bar--><script>(function () {   // the test site's bar (tools/test_site)
+  function bar() {
+    if (document.getElementById("test-site-bar")) return;
+    var d = document.createElement("div"); d.id = "test-site-bar";
+    d.setAttribute("style", "position:fixed;top:env(safe-area-inset-top,0);left:50%;transform:translateX(-50%);z-index:2147483647;" +
+      "background:#c2410c;color:#fff;font:600 11px/17px -apple-system,system-ui,sans-serif;padding:1px 9px 2px;height:20px;box-sizing:border-box;" +
+      "border-radius:0 0 7px 7px;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;letter-spacing:.03em");
+    var a = document.createElement("a"); a.href = "https://alexanderswann.github.io/streams/" + location.pathname.replace(/^.*?\/streams-test\//, "").replace(/__\w+\//, "/") + location.hash;
+    a.textContent = "live map"; a.setAttribute("style", "color:#fff;text-decoration:underline");
+    // the place looked at now: the address changes with no page load (lib/streams/onemap.js)
+    a.addEventListener("click", function () {
+      var t = /\/streams-\w+\/(.*)$/.exec(location.pathname);
+      if (t) a.href = a.href.replace(/(\/streams\/).*$/, "$1") + t[1].replace(/^test\.html$/, "").replace(/__\w+\//, "/") + location.hash;
+    });
+    d.appendChild(document.createTextNode("TEST VERSION \u00b7 ")); d.appendChild(a);
+    document.body.appendChild(d);
+    room();
+    // the map's layout (map_shell.js) sets its own --top on <body> when it starts: room again after it does
+    new MutationObserver(room).observe(document.body, {attributes: true, attributeFilter: ["class"]});
+    window.addEventListener("load", room);
+  }
+  // Room for the bar: the pages place their top bars at var(--top) (the phone's safe area, map_shell.js and
+  // profiles.html); the page's own --top plus the bar's height goes on <body>, so they sit just under the bar
+  function room() {
+    var b = document.body;
+    b.style.removeProperty("--top");
+    var t = getComputedStyle(b).getPropertyValue("--top").trim();
+    if (t) b.style.setProperty("--top", "calc(" + t + " + 22px)");
+  }
+  if (document.body) bar(); else document.addEventListener("DOMContentLoaded", bar);
+})();</script><!--/site-mark-bar-->
+</body>
+</html>
